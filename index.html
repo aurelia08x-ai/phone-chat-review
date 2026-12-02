@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Nemesis - Official Review & Community (Phone Frame)</title>
+    <!-- โหลด Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- โหลด YouTube IFrame Player API สำหรับเล่นเพลงพื้นหลัง -->
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <!-- โหลด Font Awesome สำหรับไอคอน -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- โหลดฟอนต์ภาษาไทยลายมือน่ารัก (Mali) และฟอนต์อ่านง่าย (Prompt) และฟอนต์อังกฤษสไตล์ตัวเขียน (Pacifico) -->
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&family=Pacifico&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'pastel-pink': '#FBE8EE',
+                        'soft-pink': '#F2C6D4',
+                        'blush-pink': '#E08A9E',
+                        'deep-pink': '#A82443',
+                        'text-pink': '#5E2334',
+                        'cream-bg': '#FFF8FA',
+                        'royal-gold': '#C89B6E',
+                    },
+                    fontFamily: {
+                        'thai-cute': ['Mali', 'sans-serif'],
+                        'thai-clean': ['Prompt', 'sans-serif'],
+                        'logo': ['Pacifico', 'cursive'],
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* ป้องกันการเลื่อนซ้ายขวาเกินขอบจอ */
+        html, body {
+            overflow-x: hidden;
+            max-width: 100%;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* พื้นหลังตารางโรส-คริมสันด้านนอกกรอบโทรศัพท์ */
+        body {
+            background-color: #FBF1F4;
+            background-image:
+                linear-gradient(90deg, rgba(168, 36, 67, 0.14) 50%, transparent 50%),
+                linear-gradient(rgba(168, 36, 67, 0.14) 50%, transparent 50%);
+            background-size: 32px 32px;
+            background-attachment: fixed;
+            font-family: 'Prompt', sans-serif;
+            color: #4F1D2C;
+        }
+
+        /* โครงเครื่องสมาร์ตโฟนโทน Crimson & Champagne Gold */
+        .phone-chassis {
+            position: relative;
+            width: 390px;
+            max-width: calc(100vw - 16px);
+            height: 780px;
+            max-height: calc(100dvh - 16px);
+            flex-shrink: 0;
+            background: linear-gradient(145deg, #F6D8E1 0%, #FFFDFB 50%, #F2D3C6 100%);
+            border-radius: 48px;
+            padding: 10px;
+            box-shadow:
+                0 24px 55px 10px rgba(138, 28, 56, 0.24),
+                0 0 0 3px #FFFDFB,
+                0 0 0 6px #D99B82,
+                inset 0 2px 6px rgba(255, 255, 255, 0.92);
+        }
+
+        @media (min-width: 640px) {
+            .phone-chassis {
+                border-radius: 52px;
+                padding: 12px;
+                max-height: 820px;
+            }
+        }
+
+        /* ปุ่มฮาร์ดแวร์ด้านข้างเครื่อง */
+        .phone-btn-left-1 {
+            position: absolute;
+            left: -8px;
+            top: 132px;
+            width: 5px;
+            height: 26px;
+            background: #B83556;
+            border-radius: 4px 0 0 4px;
+        }
+        .phone-btn-left-2 {
+            position: absolute;
+            left: -8px;
+            top: 174px;
+            width: 5px;
+            height: 48px;
+            background: #B83556;
+            border-radius: 4px 0 0 4px;
+        }
+        .phone-btn-left-3 {
+            position: absolute;
+            left: -8px;
+            top: 234px;
+            width: 5px;
+            height: 48px;
+            background: #B83556;
+            border-radius: 4px 0 0 4px;
+        }
+        .phone-btn-right {
+            position: absolute;
+            right: -8px;
+            top: 190px;
+            width: 5px;
+            height: 70px;
+            background: #C89B6E;
+            border-radius: 0 4px 4px 0;
+        }
+
+        /* หน้าจอด้านในโทรศัพท์ */
+        .phone-screen {
+            background-color: #FFF7F9;
+            background-image:
+                radial-gradient(rgba(168, 36, 67, 0.14) 1.5px, transparent 1.5px),
+                radial-gradient(rgba(200, 155, 110, 0.16) 1.5px, #FFF7F9 1.5px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+
+        /* ขอบลูกไม้ด้านล่างของ Header */
+        .scalloped-bottom {
+            position: relative;
+        }
+        .scalloped-bottom::after {
+            content: "";
+            position: absolute;
+            bottom: -9px;
+            left: 0;
+            right: 0;
+            height: 10px;
+            background-image: radial-gradient(circle at 10px 0, #F3CAD7 10px, transparent 11px);
+            background-size: 20px 10px;
+            background-repeat: repeat-x;
+            z-index: 10;
+        }
+
+        /* หางกล่องข้อความฝั่งซ้าย */
+        .chat-bubble-left {
+            position: relative;
+            background: #FFFFFF;
+            border: 2px solid #ECC0CE;
+            border-radius: 20px;
+            border-top-left-radius: 4px;
+            box-shadow: 0 4px 12px rgba(138, 28, 56, 0.11);
+        }
+        .chat-bubble-left::before {
+            content: '';
+            position: absolute;
+            top: 12px;
+            left: -10px;
+            border-width: 6px 10px 6px 0;
+            border-style: solid;
+            border-color: transparent #ECC0CE transparent transparent;
+        }
+        .chat-bubble-left::after {
+            content: '';
+            position: absolute;
+            top: 13px;
+            left: -7px;
+            border-width: 5px 8px 5px 0;
+            border-style: solid;
+            border-color: transparent #FFFFFF transparent transparent;
+        }
+
+        /* หางกล่องข้อความฝั่งขวา */
+        .chat-bubble-right {
+            position: relative;
+            background: #F9E3EA;
+            border: 2px solid #E3A8BA;
+            border-radius: 20px;
+            border-top-right-radius: 4px;
+            box-shadow: 0 4px 12px rgba(138, 28, 56, 0.14);
+        }
+        .chat-bubble-right::before {
+            content: '';
+            position: absolute;
+            top: 12px;
+            right: -10px;
+            border-width: 6px 0 6px 10px;
+            border-style: solid;
+            border-color: transparent transparent transparent #E3A8BA;
+        }
+        .chat-bubble-right::after {
+            content: '';
+            position: absolute;
+            top: 13px;
+            right: -7px;
+            border-width: 5px 0 5px 8px;
+            border-style: solid;
+            border-color: transparent transparent transparent #F9E3EA;
+        }
+
+        /* Custom Scrollbar */
+        .phone-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .phone-scroll::-webkit-scrollbar-track {
+            background: #FBECEF;
+        }
+        .phone-scroll::-webkit-scrollbar-thumb {
+            background: #D88A9F;
+            border-radius: 10px;
+        }
+
+        /* Animation สติกเกอร์เด้งดึ๋ง */
+        @keyframes gentleBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+        .sticker-float {
+            animation: gentleBounce 3s ease-in-out infinite;
+        }
+
+        /* Animation แผ่นเสียงหมุน */
+        @keyframes spinNote {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .music-note-spin {
+            animation: spinNote 4s linear infinite;
+            display: inline-block;
+        }
+
+        /* ปุ่มเล่นเพลงขนาดกะทัดรัด โทน Ruby & Champagne Gold */
+        .kawaii-vinyl-btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            height: 28px;
+            padding: 2px 7px 2px 3px;
+            border-radius: 999px;
+            background: linear-gradient(180deg, #FFFFFF 0%, #FDF1F5 100%);
+            border: 1.5px solid #D99B82;
+            box-shadow: 0 3px 8px rgba(138, 28, 56, 0.16), 0 0 0 1.5px rgba(255, 255, 255, 0.82);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .kawaii-vinyl-btn:hover {
+            border-color: #A82443;
+            box-shadow: 0 4px 12px rgba(138, 28, 56, 0.24), 0 0 0 1.5px rgba(255, 255, 255, 0.92);
+        }
+        .vinyl-disc {
+            position: relative;
+            width: 20px;
+            height: 20px;
+            border-radius: 999px;
+            background: conic-gradient(from 45deg, #A82443, #E6B8A2, #7A1830, #F7DCE4, #A82443);
+            border: 1px solid #FFFFFF;
+            box-shadow: inset 0 0 0 1.5px rgba(122, 24, 48, 0.25), 0 1px 3px rgba(122, 24, 48, 0.24);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .vinyl-disc::before {
+            content: '';
+            position: absolute;
+            inset: 2px;
+            border-radius: 999px;
+            border: 1px dashed rgba(255, 248, 240, 0.85);
+            pointer-events: none;
+        }
+        .vinyl-disc-paused {
+            background: linear-gradient(135deg, #EFE2E6 0%, #DFCCD2 100%);
+            box-shadow: inset 0 0 0 1px rgba(122, 60, 78, 0.2);
+        }
+        .vinyl-center-core {
+            width: 10px;
+            height: 10px;
+            border-radius: 999px;
+            background: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 1px 2px rgba(94, 35, 52, 0.2);
+        }
+
+        @keyframes eqWave {
+            0%, 100% { height: 3px; }
+            50% { height: 9px; }
+        }
+        .eq-bars {
+            display: inline-flex;
+            align-items: flex-end;
+            gap: 1.5px;
+            height: 9px;
+        }
+        .eq-bar {
+            width: 2px;
+            height: 3px;
+            border-radius: 999px;
+            background: #A82443;
+        }
+        .eq-bars-active .eq-bar:nth-child(1) { animation: eqWave 0.75s ease-in-out infinite 0.0s; }
+        .eq-bars-active .eq-bar:nth-child(2) { animation: eqWave 0.75s ease-in-out infinite 0.2s; }
+        .eq-bars-active .eq-bar:nth-child(3) { animation: eqWave 0.75s ease-in-out infinite 0.4s; }
+        .eq-bars-paused .eq-bar {
+            height: 3px;
+            background: #9E6E7C;
+        }
+
+        /* กรอบแบนเนอร์ขอบทองโรสโกลด์ */
+        .coquette-banner-frame {
+            position: relative;
+            background: linear-gradient(145deg, #FFFFFF 0%, #FDF2F5 100%);
+            border: 2px solid #D99B82;
+            border-radius: 20px;
+            padding: 4px;
+            box-shadow: 0 8px 20px rgba(138, 28, 56, 0.16);
+        }
+        .coquette-banner-inner {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1920 / 800;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #3D1220;
+        }
+        .coquette-banner-bow {
+            position: absolute;
+            top: -11px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 15;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: #FFFDFB;
+            border: 1.5px solid #D99B82;
+            border-radius: 999px;
+            padding: 2px 10px;
+            box-shadow: 0 3px 8px rgba(138, 28, 56, 0.16);
+            pointer-events: none;
+        }
+
+        /* กรอบโลโก้ */
+        .coquette-logo-wrapper {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .coquette-logo-ring {
+            position: relative;
+            padding: 4px;
+            border-radius: 999px;
+            background: linear-gradient(145deg, #FFFDFB 40%, #F7DCE4 100%);
+            border: 2px solid #C89B6E;
+            box-shadow: 0 8px 22px rgba(138, 28, 56, 0.24), 0 0 0 3px rgba(255, 255, 255, 0.85);
+        }
+        .coquette-logo-ring::after {
+            content: '';
+            position: absolute;
+            inset: 2px;
+            border-radius: 999px;
+            border: 1px dashed #B83556;
+            pointer-events: none;
+        }
+
+        /* กรอบป้ายชื่อร้าน */
+        .coquette-name-plate {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: linear-gradient(180deg, #FFFFFF 0%, #FDF2F5 100%);
+            border: 2px solid #D99B82;
+            border-radius: 999px;
+            padding: 6px 20px;
+            box-shadow: 0 6px 16px rgba(138, 28, 56, 0.16), 0 0 0 3px rgba(255, 255, 255, 0.82);
+        }
+        .coquette-name-plate::after {
+            content: '';
+            position: absolute;
+            inset: 2.5px;
+            border-radius: 999px;
+            border: 1px dashed #E8B8C6;
+            pointer-events: none;
+        }
+
+        /* กรอบสติกเกอร์และป้ายขอบคุณ */
+        .kawaii-sticker-frame {
+            position: relative;
+            background: linear-gradient(145deg, #FFFFFF 45%, #FBE8EE 100%);
+            border: 2px solid #D99B82;
+            box-shadow: 0 8px 20px rgba(138, 28, 56, 0.18), 0 0 0 3px rgba(255, 255, 255, 0.85);
+        }
+        .kawaii-sticker-frame::after {
+            content: '';
+            position: absolute;
+            inset: 3px;
+            border-radius: 999px;
+            border: 1px dashed #E3A8BA;
+            pointer-events: none;
+        }
+        .kawaii-thank-pill {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(180deg, #FFFFFF 0%, #FDF2F5 100%);
+            border: 2px solid #D99B82;
+            box-shadow: 0 5px 14px rgba(138, 28, 56, 0.15), 0 0 0 2px rgba(255, 255, 255, 0.8);
+        }
+        .kawaii-thank-pill::after {
+            content: '';
+            position: absolute;
+            inset: 2.5px;
+            border-radius: 999px;
+            border: 1px dashed #E8B8C6;
+            pointer-events: none;
+        }
+
+        /* สไตล์ปุ่มธีม Crimson & Rose Gold */
+        .kawaii-btn-circle {
+            position: relative;
+            background: linear-gradient(180deg, #FFFFFF 0%, #FDF0F4 100%);
+            border: 2px solid #D99B82;
+            box-shadow: 0 4px 12px rgba(138, 28, 56, 0.16), 0 0 0 2px rgba(255, 255, 255, 0.8);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+        }
+        .kawaii-btn-circle::after {
+            content: '';
+            position: absolute;
+            inset: 2px;
+            border-radius: 999px;
+            border: 1px dashed #E8B8C6;
+            pointer-events: none;
+        }
+        .kawaii-btn-circle:hover {
+            box-shadow: 0 6px 16px rgba(138, 28, 56, 0.24), 0 0 0 2px rgba(255, 255, 255, 0.92);
+        }
+
+        .kawaii-btn-square {
+            position: relative;
+            background: linear-gradient(180deg, #FFFFFF 0%, #FDF0F4 100%);
+            border: 2px solid #D99B82;
+            box-shadow: 0 4px 12px rgba(138, 28, 56, 0.16), 0 0 0 2px rgba(255, 255, 255, 0.8);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+        .kawaii-btn-square::after {
+            content: '';
+            position: absolute;
+            inset: 2px;
+            border-radius: 9px;
+            border: 1px dashed #E8B8C6;
+            pointer-events: none;
+        }
+
+        .kawaii-btn-primary {
+            position: relative;
+            background: linear-gradient(135deg, #B83556 0%, #7A1830 100%);
+            border: 2px solid #FFFDFB;
+            box-shadow: 0 4px 14px rgba(122, 24, 48, 0.34), 0 0 0 1.5px #D99B82;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+        }
+        .kawaii-btn-primary:hover {
+            filter: brightness(1.06);
+            box-shadow: 0 6px 18px rgba(122, 24, 48, 0.42), 0 0 0 1.5px #C89B6E;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-2 sm:p-4">
+    <!-- ตัวเล่นเพลง YouTube แบบซ่อนสำหรับเปิดคลอพื้นหลัง -->
+    <div id="youtube-bg-player-wrapper" class="fixed -left-[9999px] -top-[9999px] w-px h-px overflow-hidden pointer-events-none opacity-0" aria-hidden="true">
+        <div id="youtube-bg-player"></div>
+    </div>
+
+    <!-- โครงเครื่องสมาร์ตโฟน -->
+    <div class="phone-chassis flex flex-col">
+        <div class="phone-btn-left-1" aria-hidden="true"></div>
+        <div class="phone-btn-left-2" aria-hidden="true"></div>
+        <div class="phone-btn-left-3" aria-hidden="true"></div>
+        <div class="phone-btn-right" aria-hidden="true"></div>
+
+        <!-- หน้าจอด้านในเครื่อง -->
+        <div class="phone-screen w-full flex-1 rounded-[38px] sm:rounded-[40px] border-2 border-[#D99B82] overflow-hidden flex flex-col relative shadow-inner">
+            <!-- แจ้งเตือนแบบ Toast (ภายในหน้าจอโทรศัพท์) -->
+            <div id="toast-container" class="absolute top-24 left-3 right-3 z-50 flex flex-col items-center gap-1.5 pointer-events-none"></div>
+
+            <!-- แถบสถานะและ Dynamic Island ของโทรศัพท์ -->
+            <div class="grid grid-cols-[1fr_auto_1fr] items-center px-4 pt-2 pb-1 bg-[#FFF8FA]/95 text-[10px] font-semibold text-[#5E2334] select-none shrink-0 z-30 border-b border-[#ECC0CE]/70">
+                <span id="phone-clock" class="justify-self-start font-mono">04:37</span>
+                <div class="w-24 h-5 bg-[#4F1D2C] rounded-full flex items-center justify-between px-2.5 shadow-inner justify-self-center">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#E08A9E] animate-pulse"></span>
+                    <span class="text-[8px] text-[#FFF8FA] font-thai-cute tracking-wider">Nemesis</span>
+                    <span class="w-2 h-2 rounded-full bg-[#A82443] border border-[#D99B82]"></span>
+                </div>
+                <div class="flex items-center gap-1 text-[#5E2334] justify-self-end">
+                    <i class="fa-solid fa-signal text-[9px]"></i>
+                    <i class="fa-solid fa-wifi text-[9px]"></i>
+                    <i class="fa-solid fa-battery-full text-[11px] text-[#A82443]"></i>
+                </div>
+            </div>
+
+            <!-- =====================================================================
+                 1. TOP HEADER BAR (ซ้าย-ปุ่มแอดมิน, กลาง-ชื่อร้าน Nemesis, ขวา-ปุ่มเพลงกะทัดรัด)
+                 ===================================================================== -->
+            <header class="sticky top-0 z-20 bg-[#F3CAD7] scalloped-bottom shadow-sm shrink-0">
+                <div class="relative w-full px-3 h-12 flex items-center justify-between gap-2">
+                    <!-- ด้านซ้าย: ปุ่มเปิดแผงแอดมินหลังบ้าน -->
+                    <div class="flex items-center shrink-0 z-10">
+                        <button type="button" onclick="toggleAdminMode()"
+                            class="kawaii-btn-square w-8 h-8 rounded-lg flex items-center justify-center text-[#A82443] hover:scale-105 active:scale-95"
+                            title="จัดการระบบหลังบ้าน (Admin)">
+                            <i class="fa-solid fa-sliders text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- ตรงกลาง: ชื่อเว็บไซต์ Nemesis -->
+                    <div class="absolute inset-x-14 flex items-center justify-center pointer-events-none">
+                        <h1 id="header-store-name" class="font-logo text-lg text-[#8A1C38] drop-shadow-[0_1px_1px_rgba(255,255,255,0.9)] tracking-wide truncate text-center">
+                            Nemesis
+                        </h1>
+                    </div>
+
+                    <!-- ด้านขวา: ปุ่มเปิด/ปิดเพลงขนาดกะทัดรัด -->
+                    <div class="flex items-center shrink-0 z-10">
+                        <button type="button" onclick="toggleMusic()" id="music-toggle-btn" title="กดเพื่อปิดเสียงเพลง" aria-pressed="true"
+                            class="kawaii-vinyl-btn hover:scale-105 active:scale-95">
+                            <span id="vinyl-disc" class="vinyl-disc music-note-spin">
+                                <span class="vinyl-center-core">
+                                    <i id="music-icon" class="fa-solid fa-music text-[6.5px] text-[#A82443]"></i>
+                                </span>
+                            </span>
+                            <span id="eq-bars" class="eq-bars eq-bars-active" aria-hidden="true">
+                                <span class="eq-bar"></span>
+                                <span class="eq-bar"></span>
+                                <span class="eq-bar"></span>
+                            </span>
+                            <span id="music-label" class="font-thai-cute font-bold text-[9px] text-[#A82443] tracking-wide leading-none">
+                                ON
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- =====================================================================
+                 2. STOREFRONT VIEW (พื้นที่เลื่อนหลักภายในหน้าจอโทรศัพท์)
+                 ===================================================================== -->
+            <main id="storefront-view" class="phone-scroll flex-1 overflow-y-auto px-3 pt-4 pb-6">
+                <!-- แบนเนอร์ร้านค้า + โลโก้ + ชื่อร้าน -->
+                <section id="contact-section" class="mb-2 pt-1 pb-1 relative">
+                    <div class="coquette-banner-frame">
+                        <div class="coquette-banner-bow">
+                            <span class="text-[9px] text-[#C89B6E]">✦</span>
+                            <span class="text-[11px] leading-none">🥀</span>
+                            <span class="text-[9px] text-[#C89B6E]">✦</span>
+                        </div>
+                        <div class="coquette-banner-inner flex items-center justify-center">
+                            <img id="store-banner-img"
+                                 src="image_bed943.jpg"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/1920x800/7A1830/F6D8E1?text=Nemesis+Banner';"
+                                 alt="Nemesis Banner"
+                                 class="w-full h-full object-cover object-center">
+                        </div>
+                    </div>
+
+                    <!-- โลโก้คาบเกี่ยวขอบแบนเนอร์ และชื่อร้านอยู่บรรทัดถัดลงมา -->
+                    <div class="relative z-20 -mt-9 flex flex-col items-center gap-2 px-2">
+                        <div class="coquette-logo-wrapper shrink-0">
+                            <span class="absolute -left-3.5 top-1/2 -translate-y-1/2 text-[#C89B6E] text-[11px] select-none pointer-events-none">✦</span>
+                            <span class="absolute -right-3.5 top-1/2 -translate-y-1/2 text-[#C89B6E] text-[11px] select-none pointer-events-none">✦</span>
+                            <div class="coquette-logo-ring">
+                                <img id="store-logo-img"
+                                     src="image_bed960.jpg"
+                                     onerror="this.onerror=null;this.src='https://placehold.co/200x200/8A1C38/FFFFFF?text=Nemesis';"
+                                     alt="Nemesis Logo"
+                                     class="w-[72px] h-[72px] rounded-full object-cover object-top border-2 border-[#FBE8EE]">
+                            </div>
+                        </div>
+
+                        <div class="min-w-0 max-w-full flex flex-col items-center">
+                            <div class="coquette-name-plate max-w-full px-5 py-1">
+                                <span class="text-[10px] text-[#C89B6E] shrink-0">✦</span>
+                                <h2 id="banner-store-title" class="font-logo text-base text-[#8A1C38] leading-normal truncate px-1">
+                                    Nemesis
+                                </h2>
+                                <span class="text-[10px] text-[#C89B6E] shrink-0">✦</span>
+                            </div>
+                            <div class="mt-2 mb-0 flex items-center justify-center w-full max-w-full px-1" aria-hidden="true">
+                                <span class="font-thai-cute text-xs font-medium text-[#A82443] tracking-wide text-center leading-normal break-words">
+                                    ──── ⋆. 𐙚 ̊ ⚖️ ˚ ༘ 🥀 ᝰ.ᐟ ────
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ปุ่มแชนเนล (เชื่อมจุดแก้เดียวกับกล่องโปรไฟล์ในป๊อปอัพ Contact) -->
+                <div class="my-1.5 bg-gradient-to-b from-white to-[#FDF3F6] hover:to-white rounded-2xl p-2.5 border-2 border-[#D99B82] shadow-[0_6px_16px_rgba(138,28,56,0.14),0_0_0_2px_rgba(255,255,255,0.8)] transition-all hover:-translate-y-0.5 active:scale-[0.99]">
+                    <button type="button" onclick="openContactModal()" class="w-full flex items-center justify-between gap-2 group cursor-pointer">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <img id="channel-card-avatar"
+                                 src="image_bed960.jpg"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/120x120/8A1C38/FFFFFF?text=N';"
+                                 alt="Channel Avatar"
+                                 class="w-11 h-11 rounded-full object-cover object-top border-2 border-[#C89B6E] shrink-0 shadow-xs">
+                            <div class="min-w-0 text-left">
+                                <div class="flex items-center gap-1">
+                                    <span id="channel-card-title" class="font-thai-cute font-bold text-xs text-[#5E2334] truncate">
+                                        ˚₊· Nemesis Official ♡ ·₊˚
+                                    </span>
+                                    <span class="text-[11px] text-[#A82443] shrink-0">🥀</span>
+                                </div>
+                                <p id="channel-card-handle" class="text-[10.5px] text-[#8A1C38] font-medium truncate">
+                                    #NemesisOfficialChannel
+                                </p>
+                                <p id="channel-card-sub" class="text-[10px] text-[#7D4253] italic truncate">
+                                    Every review tells a story. Thank you for being part of our crimson sanctuary.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <span class="w-6 h-6 rounded-full bg-[#FBE8EE] border border-[#D99B82] flex items-center justify-center text-[#A82443] group-hover:bg-[#F3CAD7] transition-colors">
+                                <i class="fa-solid fa-chevron-right text-[10px] group-hover:translate-x-0.5 transition-transform"></i>
+                            </span>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- หัวข้อรีวิว -->
+                <div class="mt-3 mb-3 flex justify-center">
+                    <div class="inline-flex items-center gap-2 bg-white/95 px-4 py-1.5 rounded-full border border-[#D99B82] shadow-[0_6px_16px_rgba(138,28,56,0.14)] max-w-full">
+                        <span class="text-[11px] text-[#C89B6E] shrink-0">✦</span>
+                        <span class="font-thai-cute font-semibold text-xs text-[#5E2334] tracking-wide truncate">
+                            รีวิวจากลูกค้าร้าน Nemesis (<span id="top-approved-count" class="font-bold text-[#A82443]">3</span> รีวิว)
+                        </span>
+                        <span class="text-[11px] text-[#C89B6E] shrink-0">✦</span>
+                    </div>
+                </div>
+
+                <!-- พื้นที่ห้องแชทรีวิว -->
+                <div class="space-y-3.5">
+                    <!-- ข้อความฝั่งซ้าย: ข้อมูลแนะนำร้าน -->
+                    <div class="flex items-start gap-2">
+                        <img id="chat-avatar-1" src="image_bed960.jpg" onerror="this.onerror=null;this.src='https://placehold.co/100x100/8A1C38/FFFFFF?text=N';" alt="Admin" class="w-9 h-9 rounded-full border-2 border-[#C89B6E] bg-white shrink-0 object-cover object-top shadow-sm">
+                        <div class="flex flex-col items-start max-w-[82%]">
+                            <span class="text-[10.5px] font-thai-cute text-[#A82443] font-semibold ml-1 mb-0.5">Nemesis ♡</span>
+                            <div class="flex items-end gap-1.5">
+                                <div class="chat-bubble-left px-3 py-2">
+                                    <p id="store-bio-display" class="text-xs text-[#4F1D2C] leading-relaxed break-words">
+                                        ยินดีต้อนรับสู่ Nemesis ค่า 🥀 คัดสรรคุณภาพและความประณีตเพื่อคุณลูกค้าโดยเฉพาะ สามารถกดปุ่มด้านล่างเพื่อเขียนรีวิวได้เลยนะคะ!
+                                    </p>
+                                </div>
+                                <span class="text-[9.5px] text-[#8E5666] mb-1 shrink-0">12:40</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- รายการรีวิวที่ผ่านการอนุมัติแล้ว -->
+                    <div id="approved-reviews-list" class="space-y-3"></div>
+
+                    <!-- สติกเกอร์และป้ายขอบคุณ -->
+                    <div class="pt-4 pb-0 flex flex-col items-center justify-center relative">
+                        <div class="relative sticker-float">
+                            <div class="kawaii-sticker-frame w-24 h-24 rounded-full flex items-center justify-center p-2.5 relative overflow-hidden">
+                                <img id="sticker-custom-img" src="" alt="Sticker" class="hidden w-full h-full object-cover rounded-full z-10">
+                                <svg id="sticker-default-svg" viewBox="0 0 120 120" class="w-full h-full z-10">
+                                    <ellipse cx="42" cy="30" rx="12" ry="26" transform="rotate(-12 42 30)" fill="#C85A75"/>
+                                    <ellipse cx="78" cy="30" rx="12" ry="26" transform="rotate(15 78 30)" fill="#C85A75"/>
+                                    <circle cx="60" cy="68" r="34" fill="#C85A75"/>
+                                    <ellipse cx="60" cy="72" rx="25" ry="21" fill="#FFFDFB"/>
+                                    <circle cx="50" cy="70" r="2.8" fill="#4F1D2C"/>
+                                    <circle cx="70" cy="70" r="2.8" fill="#4F1D2C"/>
+                                    <ellipse cx="44" cy="75" rx="4" ry="2.5" fill="#F2C6D4"/>
+                                    <ellipse cx="76" cy="75" rx="4" ry="2.5" fill="#F2C6D4"/>
+                                    <ellipse cx="60" cy="73" rx="2.5" ry="1.8" fill="#A82443"/>
+                                    <path d="M56 77 Q60 81 64 77" stroke="#4F1D2C" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                    <polygon points="44,44 32,36 32,52" fill="#FFF8FA" stroke="#A82443" stroke-width="1.5"/>
+                                    <polygon points="44,44 56,36 56,52" fill="#FFF8FA" stroke="#A82443" stroke-width="1.5"/>
+                                    <circle cx="44" cy="44" r="4" fill="#C89B6E"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="kawaii-thank-pill mt-2 px-4 py-1 rounded-full">
+                            <span class="text-[10px] text-[#C89B6E]">✦</span>
+                            <span class="font-thai-cute text-[11px] font-medium text-[#8A1C38]">Thank you for your support</span>
+                            <span class="text-[10px] text-[#C89B6E]">✦</span>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- =====================================================================
+                 3. ADMIN BACKEND PANEL (ภายในหน้าจอโทรศัพท์)
+                 ===================================================================== -->
+            <section id="admin-view" class="hidden phone-scroll flex-1 overflow-y-auto px-3 pt-4 pb-8">
+                <div class="bg-[#FDF3F6] border-2 border-[#D99B82] rounded-2xl p-3 mb-4 flex flex-col gap-2.5">
+                    <div class="flex items-start gap-2">
+                        <i class="fa-solid fa-crown text-[#C89B6E] text-base mt-0.5 shrink-0"></i>
+                        <div class="text-[11px] text-[#5E2334]">
+                            <strong class="block font-thai-cute text-xs text-[#8A1C38]">โหมดระบบหลังบ้านจำลอง (Admin Demo)</strong>
+                            <span>ข้อมูลทำงานในเบราว์เซอร์ชั่วคราว สามารถอนุมัติรีวิว ลบรีวิว และแก้ข้อมูลร้านได้ทันที</span>
+                        </div>
+                    </div>
+                    <button type="button" onclick="toggleAdminMode()" class="w-full py-2 px-3 bg-white border border-[#D99B82] text-[#8A1C38] rounded-full text-xs font-thai-cute font-bold hover:bg-[#FBE8EE] text-center">
+                        ← กลับไปดูหน้าร้าน
+                    </button>
+                </div>
+
+                <div class="space-y-3.5">
+                    <button type="button" onclick="openStoreEditModal()"
+                        class="w-full py-3 px-4 rounded-2xl bg-white hover:bg-[#FDF3F6] border-2 border-[#D99B82] text-[#8A1C38] font-thai-cute font-bold text-xs shadow-sm flex items-center justify-center gap-2 transition-colors active:scale-[0.99]">
+                        <i class="fa-solid fa-store text-[#C89B6E]"></i>
+                        <span>แก้ไขข้อมูลร้าน</span>
+                    </button>
+
+                    <div class="bg-white rounded-3xl p-3.5 border-2 border-[#ECC0CE] shadow-sm space-y-3">
+                        <div class="flex items-center justify-between border-b border-[#FBE8EE] pb-2.5 gap-2">
+                            <h2 class="font-thai-cute font-bold text-xs text-[#8A1C38] flex items-center gap-1.5">
+                                <i class="fa-solid fa-check-to-slot text-[#A82443]"></i> 1. จัดการและอนุมัติรีวิว
+                            </h2>
+                            <span id="pending-badge" class="bg-[#F9E3EA] text-[#8A1C38] text-[10px] px-2.5 py-0.5 rounded-full font-bold shrink-0">
+                                รออนุมัติ 1
+                            </span>
+                        </div>
+
+                        <div class="bg-[#FFF7F9] p-3 rounded-2xl border border-[#ECC0CE] flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <p class="text-xs font-thai-cute font-bold text-[#5E2334]">บังคับลูกค้าแนบรูปหลักฐาน</p>
+                                <p class="text-[10px] text-[#7D4253]">หากเปิด ลูกค้าต้องอัปโหลดรูปจึงจะส่งรีวิวได้</p>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                                <input type="checkbox" id="admin-require-proof" checked onchange="toggleProofRequirement()" class="sr-only peer">
+                                <div class="w-10 h-5 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#A82443]"></div>
+                            </label>
+                        </div>
+
+                        <div class="space-y-2.5 max-h-[340px] overflow-y-auto pr-1" id="admin-reviews-list"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =====================================================================
+                 4. BOTTOM ACTION BAR (ภายในหน้าจอโทรศัพท์)
+                 ===================================================================== -->
+            <div id="bottom-chat-bar" class="bg-[#F3CAD7]/95 backdrop-blur-xs border-t-2 border-[#D99B82] px-2.5 pt-2 pb-1.5 shadow-[0_-4px_15px_rgba(138,28,56,0.16)] shrink-0 z-20">
+                <div class="w-full flex items-center gap-2">
+                    <button type="button" onclick="openContactModal()" title="ช่องทางการติดต่อ"
+                        class="kawaii-btn-circle w-10 h-10 rounded-full text-[#A82443] flex items-center justify-center shrink-0 hover:scale-105 active:scale-95">
+                        <i class="fa-solid fa-address-book text-sm"></i>
+                    </button>
+
+                    <button type="button" onclick="openReviewModal()"
+                        class="flex-1 min-w-0 h-10 bg-gradient-to-b from-white to-[#FDF3F6] hover:to-white text-left px-3 rounded-full border-2 border-[#D99B82] flex items-center justify-between gap-1.5 shadow-[0_3px_10px_rgba(138,28,56,0.14)] transition-all hover:border-[#A82443] active:scale-[0.99] group">
+                        <span class="flex items-center gap-1.5 text-[11px] text-[#7D4253] group-hover:text-[#A82443] min-w-0">
+                            <span class="text-xs shrink-0">🥀</span>
+                            <span class="font-thai-cute truncate">แตะที่นี่เพื่อเขียนรีวิว...</span>
+                        </span>
+                        <span class="text-[10px] bg-gradient-to-r from-[#F9E3EA] to-[#F3CAD7] text-[#8A1C38] border border-[#D99B82] px-2 py-0.5 rounded-full font-thai-cute font-semibold shrink-0">
+                            + เขียนรีวิว
+                        </span>
+                    </button>
+
+                    <button type="button" onclick="openReviewModal()" title="ส่งรีวิว"
+                        class="kawaii-btn-primary w-10 h-10 rounded-full text-white flex items-center justify-center shrink-0 hover:scale-105 active:scale-95">
+                        <i class="fa-solid fa-paper-plane text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- Home Indicator Bar ของโทรศัพท์ -->
+                <div class="flex items-center justify-center pt-1.5 select-none">
+                    <div class="w-24 h-1 rounded-full bg-[#5E2334]/25"></div>
+                </div>
+            </div>
+
+            <!-- =====================================================================
+                 5. MODALS (แสดงครอบภายในกรอบหน้าจอโทรศัพท์)
+                 ===================================================================== -->
+            <!-- Modal: ฟอร์มเขียนรีวิวลูกค้า -->
+            <div id="review-modal" class="absolute inset-0 z-50 hidden bg-[#4F1D2C]/50 backdrop-blur-xs flex items-end justify-center p-2.5" onclick="if(event.target===this) closeReviewModal()">
+                <div class="bg-white w-full rounded-3xl border-2 border-[#D99B82] shadow-xl overflow-hidden">
+                    <div class="bg-[#F9E3EA] px-4 py-3 flex items-center justify-between border-b border-[#ECC0CE]">
+                        <h3 class="font-thai-cute font-bold text-sm text-[#8A1C38] flex items-center gap-1.5">
+                            <span>🥀</span> เขียนรีวิวให้ Nemesis
+                        </h3>
+                        <button type="button" onclick="closeReviewModal()" class="w-7 h-7 rounded-full bg-white text-[#8A1C38] hover:bg-[#F3CAD7] flex items-center justify-center text-xs active:scale-95">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+
+                    <form id="review-form" onsubmit="submitReview(event)" class="p-3.5 space-y-3 max-h-[76vh] overflow-y-auto">
+                        <div>
+                            <label class="block text-[11px] font-thai-cute font-semibold text-[#5E2334] mb-1">ชื่อของคุณลูกค้า *</label>
+                            <input type="text" id="rev-name" required placeholder="เช่น น้องมิ้นท์, คุณพลอย..."
+                                class="w-full px-3 py-2 rounded-xl border-2 border-[#F9E3EA] focus:border-[#A82443] focus:outline-none text-xs bg-[#FFF9FA]">
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] font-thai-cute font-semibold text-[#5E2334] mb-1">ให้คะแนนความประทับใจ *</label>
+                            <div class="flex gap-1.5" id="star-selector">
+                                <button type="button" onclick="setRating(1)" class="star-btn w-8 h-8 rounded-lg bg-[#FFF7F9] text-lg text-[#C89B6E]" data-val="1">★</button>
+                                <button type="button" onclick="setRating(2)" class="star-btn w-8 h-8 rounded-lg bg-[#FFF7F9] text-lg text-[#C89B6E]" data-val="2">★</button>
+                                <button type="button" onclick="setRating(3)" class="star-btn w-8 h-8 rounded-lg bg-[#FFF7F9] text-lg text-[#C89B6E]" data-val="3">★</button>
+                                <button type="button" onclick="setRating(4)" class="star-btn w-8 h-8 rounded-lg bg-[#FFF7F9] text-lg text-[#C89B6E]" data-val="4">★</button>
+                                <button type="button" onclick="setRating(5)" class="star-btn w-8 h-8 rounded-lg bg-[#FFF7F9] text-lg text-[#A82443]" data-val="5">★</button>
+                            </div>
+                            <input type="hidden" id="rev-rating" value="5">
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] font-thai-cute font-semibold text-[#5E2334] mb-1">ข้อความรีวิว *</label>
+                            <textarea id="rev-text" rows="2" required placeholder="เล่าความประทับใจเกี่ยวกับสินค้าหรือบริการได้เลยค่า..."
+                                class="w-full px-3 py-2 rounded-xl border-2 border-[#F9E3EA] focus:border-[#A82443] focus:outline-none text-xs bg-[#FFF9FA]"></textarea>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <label class="text-[11px] font-thai-cute font-semibold text-[#5E2334]">
+                                    แนบรูปภาพรีวิว / หลักฐาน
+                                    <span id="proof-required-badge" class="text-[#A82443] font-bold">* (บังคับแนบรูป)</span>
+                                </label>
+                            </div>
+                            <label class="flex flex-col items-center justify-center w-full h-24 border-2 border-dashed border-[#D99B82] rounded-2xl cursor-pointer bg-[#FFF7F9] hover:bg-[#FBE8EE] transition-colors relative overflow-hidden">
+                                <div id="upload-placeholder" class="flex flex-col items-center justify-center py-2 text-center px-2">
+                                    <i class="fa-solid fa-camera text-base text-[#A82443] mb-1"></i>
+                                    <p class="text-[11px] text-[#7D4253]">แตะเพื่อเลือกรูปภาพจากเครื่อง</p>
+                                </div>
+                                <img id="rev-img-preview" class="hidden w-full h-full object-cover" alt="Preview">
+                                <input type="file" id="rev-image" accept="image/*" onchange="previewReviewImage(event)" class="hidden">
+                            </label>
+                        </div>
+
+                        <div class="bg-[#FFF7F9] p-2.5 rounded-xl border border-[#F9E3EA] text-[10px] text-[#7D4253] flex items-start gap-1.5">
+                            <i class="fa-solid fa-circle-info text-[#A82443] mt-0.5"></i>
+                            <span>รีวิวจะถูกส่งไปยังระบบหลังบ้านเพื่อรอแอดมินตรวจสอบและอนุมัติก่อนแสดงผลค่ะ</span>
+                        </div>
+
+                        <button type="submit" class="w-full py-2.5 rounded-full bg-gradient-to-r from-[#B83556] to-[#7A1830] text-white font-thai-cute font-bold text-xs shadow-md hover:opacity-95 transition-opacity active:scale-[0.99]">
+                            ส่งรีวิวให้แอดมินตรวจสอบ ♡
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Modal: ป๊อปอัพช่องทางการติดต่อ (จัดกึ่งกลางโทรศัพท์) -->
+            <div id="contact-modal" class="absolute inset-0 z-50 hidden bg-[#4F1D2C]/50 backdrop-blur-xs flex items-center justify-center p-3" onclick="if(event.target===this) closeContactModal()">
+                <div class="bg-white w-full rounded-3xl border-2 border-[#D99B82] shadow-xl overflow-hidden">
+                    <div class="bg-[#F9E3EA] px-4 py-3 flex items-center justify-between border-b border-[#ECC0CE]">
+                        <h3 class="font-thai-cute font-bold text-sm text-[#8A1C38] flex items-center gap-1.5">
+                            <i class="fa-solid fa-share-nodes"></i> ช่องทางการติดต่อร้านค้า
+                        </h3>
+                        <button type="button" onclick="closeContactModal()" class="w-7 h-7 rounded-full bg-white text-[#8A1C38] hover:bg-[#F3CAD7] flex items-center justify-center text-xs active:scale-95">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+
+                    <div class="p-3.5 space-y-3 max-h-[75vh] overflow-y-auto">
+                        <div class="flex items-center gap-2.5 bg-[#FFF8FA] p-2.5 rounded-2xl border border-[#ECC0CE]">
+                            <img id="contact-modal-avatar"
+                                 src="image_bed960.jpg"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/120x120/8A1C38/FFFFFF?text=N';"
+                                 alt="Channel Avatar"
+                                 class="w-11 h-11 rounded-full object-cover object-top border-2 border-[#C89B6E] shrink-0">
+                            <div class="min-w-0">
+                                <p id="contact-modal-store-name" class="font-thai-cute font-bold text-xs text-[#5E2334] truncate">˚₊· Nemesis Official ♡ ·₊˚</p>
+                                <p id="contact-modal-username" class="text-[11px] text-[#8A1C38] font-medium truncate">#NemesisOfficialChannel</p>
+                                <p id="contact-modal-tagline" class="text-[10px] text-[#7D4253] line-clamp-2 mt-0.5">
+                                    Every review tells a story. Thank you for being part of our crimson sanctuary.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div id="contact-modal-list" class="space-y-2"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal: ป๊อปอัพแก้ไขข้อมูลร้านและรูปภาพ -->
+            <div id="edit-store-modal" class="absolute inset-0 z-50 hidden bg-[#4F1D2C]/50 backdrop-blur-xs flex items-end justify-center p-2.5" onclick="if(event.target===this) closeStoreEditModal()">
+                <div class="bg-white w-full rounded-3xl border-2 border-[#D99B82] shadow-xl overflow-hidden">
+                    <div class="bg-[#F9E3EA] px-4 py-3 flex items-center justify-between border-b border-[#ECC0CE]">
+                        <h3 class="font-thai-cute font-bold text-sm text-[#8A1C38] flex items-center gap-1.5">
+                            <i class="fa-solid fa-store"></i> แก้ไขข้อมูลร้านและรูปภาพ
+                        </h3>
+                        <button type="button" onclick="closeStoreEditModal()" class="w-7 h-7 rounded-full bg-white text-[#8A1C38] hover:bg-[#F3CAD7] flex items-center justify-center text-xs active:scale-95">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+
+                    <div class="p-3.5 space-y-3.5 max-h-[78vh] overflow-y-auto text-xs">
+                        <div class="space-y-2.5">
+                            <div>
+                                <label class="block text-[11px] font-thai-cute font-semibold text-[#5E2334] mb-1">ชื่อร้านค้า</label>
+                                <input type="text" id="admin-store-name" value="Nemesis"
+                                    class="w-full px-3 py-2 rounded-xl border border-[#ECC0CE] text-xs focus:outline-none focus:border-[#A82443]">
+                            </div>
+
+                            <div>
+                                <label class="block text-[11px] font-thai-cute font-semibold text-[#5E2334] mb-1">ข้อความแนะนำร้านในบับเบิลแชท</label>
+                                <textarea id="admin-store-bio" rows="2"
+                                    class="w-full px-3 py-2 rounded-xl border border-[#ECC0CE] text-xs focus:outline-none focus:border-[#A82443]">ยินดีต้อนรับสู่ Nemesis ค่า 🥀 คัดสรรคุณภาพและความประณีตเพื่อคุณลูกค้าโดยเฉพาะ สามารถกดปุ่มด้านล่างเพื่อเขียนรีวิวได้เลยนะคะ!</textarea>
+                            </div>
+
+                            <div class="grid grid-cols-1 gap-2">
+                                <div>
+                                    <label class="block text-[11px] font-thai-cute font-semibold text-[#5E2334] mb-1">เปลี่ยนรูปโลโก้ร้าน</label>
+                                    <input type="file" accept="image/*" onchange="updateStoreImage(event, 'logo')" class="w-full text-[11px] text-[#7D4253] file:mr-2 file:py-1.5 file:px-2.5 file:rounded-full file:border-0 file:text-[10px] file:bg-[#F9E3EA] file:text-[#8A1C38]">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-thai-cute font-semibold text-[#5E2334] mb-1">เปลี่ยนแบนเนอร์ (1920×800)</label>
+                                    <input type="file" accept="image/*" onchange="updateStoreImage(event, 'banner')" class="w-full text-[11px] text-[#7D4253] file:mr-2 file:py-1.5 file:px-2.5 file:rounded-full file:border-0 file:text-[10px] file:bg-[#F9E3EA] file:text-[#8A1C38]">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-thai-cute font-semibold text-[#5E2334] mb-1">เปลี่ยนรูปสติกเกอร์</label>
+                                    <input type="file" accept="image/*" onchange="updateStoreImage(event, 'sticker')" class="w-full text-[11px] text-[#7D4253] file:mr-2 file:py-1.5 file:px-2.5 file:rounded-full file:border-0 file:text-[10px] file:bg-[#F9E3EA] file:text-[#8A1C38]">
+                                </div>
+                            </div>
+
+                            <!-- ตั้งค่าปุ่มแชนเนล & กล่องข้อมูล Contact (จุดแก้เดียวกัน) -->
+                            <div class="bg-[#FFF8FA] p-3 rounded-2xl border border-[#ECC0CE] space-y-2.5">
+                                <p class="font-thai-cute font-bold text-[11px] text-[#8A1C38] flex items-center gap-1">
+                                    <i class="fa-solid fa-sparkles text-[#C89B6E]"></i> ตั้งค่าปุ่มแชนเนล & กล่อง Contact (จุดแก้เดียวกัน)
+                                </p>
+                                <div>
+                                    <label class="block text-[11px] font-thai-cute font-semibold text-[#5E2334] mb-1">ชื่อหัวข้อ</label>
+                                    <input type="text" id="admin-channel-title" value="˚₊· Nemesis Official ♡ ·₊˚"
+                                        class="w-full px-2.5 py-1.5 rounded-xl border border-[#ECC0CE] bg-white text-xs focus:outline-none focus:border-[#A82443]">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-thai-cute font-semibold text-[#5E2334] mb-1">แฮนเดิล / ข้อความรอง</label>
+                                    <input type="text" id="admin-channel-handle" value="#NemesisOfficialChannel"
+                                        class="w-full px-2.5 py-1.5 rounded-xl border border-[#ECC0CE] bg-white text-xs focus:outline-none focus:border-[#A82443]">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-thai-cute font-semibold text-[#5E2334] mb-1">รายละเอียด</label>
+                                    <input type="text" id="admin-channel-sub" value="Every review tells a story. Thank you for being part of our crimson sanctuary."
+                                        class="w-full px-2.5 py-1.5 rounded-xl border border-[#ECC0CE] bg-white text-xs focus:outline-none focus:border-[#A82443]">
+                                </div>
+                                <div class="space-y-1.5">
+                                    <label class="block text-[11px] font-thai-cute font-semibold text-[#5E2334]">เปลี่ยนรูป (ปุ่มแชนเนล & กล่อง Contact)</label>
+                                    <input type="file" accept="image/*" onchange="updateStoreImage(event, 'channelAvatar')" class="w-full text-[11px] text-[#7D4253] file:mr-2 file:py-1 file:px-2.5 file:rounded-full file:border-0 file:text-[10px] file:bg-[#F9E3EA] file:text-[#8A1C38]">
+                                    <button type="button" onclick="resetChannelAvatarToLogo()" class="px-2.5 py-1 rounded-full bg-white border border-[#ECC0CE] text-[10px] font-thai-cute text-[#7D4253] hover:bg-[#FBE8EE]">
+                                        ใช้รูปโลโก้ร้าน
+                                    </button>
+                                </div>
+                            </div>
+
+                            <button type="button" onclick="saveStoreSettings()" class="w-full py-2.5 rounded-full bg-[#A82443] hover:bg-[#8A1C38] text-white font-thai-cute font-bold text-xs shadow-xs transition-colors active:scale-[0.99]">
+                                บันทึกข้อมูลร้านค้า ✓
+                            </button>
+                        </div>
+
+                        <!-- จัดการช่องทางติดต่อ -->
+                        <div class="space-y-2 pt-3 border-t border-[#FBE8EE]">
+                            <h4 class="font-thai-cute font-bold text-xs text-[#8A1C38] flex items-center gap-1.5">
+                                <i class="fa-solid fa-share-nodes text-[#C89B6E]"></i> จัดการช่องทางติดต่อ (Contact Us)
+                            </h4>
+                            <select id="new-contact-platform" class="w-full px-3 py-2 rounded-xl border border-[#ECC0CE] text-xs bg-[#FFF9FA] focus:outline-none">
+                                <option value="facebook">Facebook</option>
+                                <option value="line">LINE Official</option>
+                                <option value="instagram">Instagram</option>
+                                <option value="tiktok">TikTok</option>
+                                <option value="shopee">Shopee / ลิงก์อื่นๆ</option>
+                            </select>
+                            <input type="text" id="new-contact-label" placeholder="ชื่อปุ่ม เช่น Line : @nemesis.store" class="w-full px-3 py-2 rounded-xl border border-[#ECC0CE] text-xs focus:outline-none">
+                            <input type="url" id="new-contact-url" placeholder="ลิงก์ https://..." class="w-full px-3 py-2 rounded-xl border border-[#ECC0CE] text-xs focus:outline-none">
+                            <button type="button" onclick="addContactChannel()" class="w-full py-2 rounded-full bg-[#F9E3EA] hover:bg-[#F3CAD7] text-[#8A1C38] font-thai-cute font-bold text-xs transition-colors active:scale-[0.99]">
+                                + เพิ่มช่องทางการติดต่อ
+                            </button>
+                            <div id="admin-contacts-list" class="space-y-1.5 pt-1"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. ข้อมูลเริ่มต้นของระบบรีวิว (ร้าน Nemesis) ---
+        let state = {
+            isAdminMode: false,
+            requireProofImage: true,
+            storeName: "Nemesis",
+            storeUsername: "@nemesis_store",
+            storeTagline: "Every review tells a story. Thank you for being part of our crimson sanctuary.",
+            storeBio: "ยินดีต้อนรับสู่ Nemesis ค่า 🥀 คัดสรรคุณภาพและความประณีตเพื่อคุณลูกค้าโดยเฉพาะ สามารถกดปุ่มด้านล่างเพื่อเขียนรีวิวได้เลยนะคะ!",
+            channelTitle: "˚₊· Nemesis Official ♡ ·₊˚",
+            channelHandle: "#NemesisOfficialChannel",
+            channelSubtitle: "Every review tells a story. Thank you for being part of our crimson sanctuary.",
+            channelAvatarUrl: "image_bed960.jpg",
+            logoUrl: "image_bed960.jpg",
+            bannerUrl: "image_bed943.jpg",
+            stickerUrl: null,
+            contacts: [
+                { id: 1, platform: 'facebook', label: 'Facebook : Nemesis Official', url: 'https://facebook.com' },
+                { id: 2, platform: 'line', label: 'Line : @nemesis.store', url: 'https://line.me' },
+                { id: 3, platform: 'instagram', label: 'IG : @nemesis_store', url: 'https://instagram.com' }
+            ],
+            reviews: [
+                {
+                    id: 101,
+                    name: "น้องมิ้นท์ ♡",
+                    rating: 5,
+                    text: "ได้รับของแล้วนะคะ งานสวยหรูตรงปกทุกชิ้นเลย แม่ค้าตอบแชทไวและใจดีมากๆ ไว้มาอุดหนุนอีกแน่นอนค่ะ 🥀",
+                    image: "https://placehold.co/400x300/FBE8EE/8A1C38?text=Review+Photo+Demo+1",
+                    time: "12:40",
+                    status: "approved"
+                },
+                {
+                    id: 102,
+                    name: "คุณพลอยใส",
+                    rating: 5,
+                    text: "ห่อกันกระแทกมาแน่นหนาสุดๆ กล่องไม่บุบเลยค่ะ โทนสีแดงทับทิมหรูหราละมุนใจมาก",
+                    image: "https://placehold.co/400x300/FDF3F6/8A1C38?text=Review+Photo+Demo+2",
+                    time: "12:42",
+                    status: "approved"
+                },
+                {
+                    id: 103,
+                    name: "Creammy_P",
+                    rating: 5,
+                    text: "สั่งรอบที่ 3 แล้ว ร้านนี้ไม่เคยทำให้ผิดหวังเลยค่ะ มีของแถมน่ารักๆ มาให้ด้วย ขอบคุณนะคะ",
+                    image: null,
+                    time: "12:45",
+                    status: "approved"
+                },
+                {
+                    id: 104,
+                    name: "ลูกค้าใหม่ (รอแอดมินอนุมัติ)",
+                    rating: 5,
+                    text: "เพิ่งได้รับพัสดุเมื่อกี้เลยค่ะ งานประณีตมากกก แนบสลิปและรูปถ่ายสินค้ามาให้แล้วนะคะ ✨",
+                    image: "https://placehold.co/400x300/F9E3EA/A82443?text=Pending+Proof+Image+Demo",
+                    time: "เมื่อสักครู่",
+                    status: "pending"
+                }
+            ]
+        };
+
+        let uploadedReviewImageBase64 = null;
+
+        // --- 2. ระบบเสียงดนตรีพื้นหลังจาก YouTube ---
+        const YOUTUBE_VIDEO_ID = "ed8WFxCDPAk";
+        let ytPlayer = null;
+        let isYtReady = false;
+        let isMusicPlaying = true;
+        let userExplicitlyMuted = false;
+
+        function updateMusicButtonUI(playing) {
+            const btn = document.getElementById('music-toggle-btn');
+            const disc = document.getElementById('vinyl-disc');
+            const eqBars = document.getElementById('eq-bars');
+            const icon = document.getElementById('music-icon');
+            const label = document.getElementById('music-label');
+            if (!btn || !icon || !label) return;
+
+            btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+            if (playing) {
+                if (disc) disc.className = "vinyl-disc music-note-spin";
+                if (eqBars) eqBars.className = "eq-bars eq-bars-active";
+                icon.className = "fa-solid fa-music text-[6.5px] text-[#A82443]";
+                label.textContent = "ON";
+                label.className = "font-thai-cute font-bold text-[9px] text-[#A82443] tracking-wide leading-none";
+                btn.title = "กดเพื่อปิดเสียงเพลง";
+            } else {
+                if (disc) disc.className = "vinyl-disc vinyl-disc-paused";
+                if (eqBars) eqBars.className = "eq-bars eq-bars-paused";
+                icon.className = "fa-solid fa-volume-xmark text-[6.5px] text-[#7D4253]";
+                label.textContent = "OFF";
+                label.className = "font-thai-cute font-bold text-[9px] text-[#7D4253] tracking-wide leading-none";
+                btn.title = "กดเพื่อเปิดเสียงเพลง";
+            }
+        }
+
+        function initYoutubePlayer() {
+            if (ytPlayer || typeof YT === 'undefined' || !YT.Player) return;
+            try {
+                ytPlayer = new YT.Player('youtube-bg-player', {
+                    height: '1',
+                    width: '1',
+                    videoId: YOUTUBE_VIDEO_ID,
+                    playerVars: {
+                        autoplay: 1,
+                        controls: 0,
+                        disablekb: 1,
+                        fs: 0,
+                        loop: 1,
+                        playlist: YOUTUBE_VIDEO_ID,
+                        playsinline: 1,
+                        rel: 0
+                    },
+                    events: {
+                        onReady: function(event) {
+                            isYtReady = true;
+                            event.target.setVolume(45);
+                            if (!userExplicitlyMuted) {
+                                event.target.unMute();
+                                event.target.playVideo();
+                                isMusicPlaying = true;
+                                updateMusicButtonUI(true);
+                            } else {
+                                event.target.mute();
+                                event.target.pauseVideo();
+                                isMusicPlaying = false;
+                                updateMusicButtonUI(false);
+                            }
+                        },
+                        onStateChange: function(event) {
+                            if (userExplicitlyMuted) {
+                                isMusicPlaying = false;
+                                updateMusicButtonUI(false);
+                                return;
+                            }
+                            if (event.data === YT.PlayerState.PLAYING) {
+                                isMusicPlaying = true;
+                                updateMusicButtonUI(true);
+                            } else if (event.data === YT.PlayerState.PAUSED) {
+                                isMusicPlaying = false;
+                                updateMusicButtonUI(false);
+                            } else if (event.data === YT.PlayerState.ENDED && isMusicPlaying) {
+                                event.target.playVideo();
+                            }
+                        }
+                    }
+                });
+            } catch (err) {
+                console.warn('YouTube player init error:', err);
+            }
+        }
+
+        function onYouTubeIframeAPIReady() {
+            initYoutubePlayer();
+        }
+
+        function unlockAutoplayOnFirstInteraction(event) {
+            if (event && event.target && event.target.closest && event.target.closest('#music-toggle-btn')) {
+                document.removeEventListener('pointerdown', unlockAutoplayOnFirstInteraction);
+                document.removeEventListener('keydown', unlockAutoplayOnFirstInteraction);
+                return;
+            }
+            if (!userExplicitlyMuted && isYtReady && ytPlayer && typeof ytPlayer.getPlayerState === 'function') {
+                const stateCode = ytPlayer.getPlayerState();
+                if (stateCode !== YT.PlayerState.PLAYING || ytPlayer.isMuted()) {
+                    ytPlayer.unMute();
+                    ytPlayer.setVolume(45);
+                    ytPlayer.playVideo();
+                    isMusicPlaying = true;
+                    updateMusicButtonUI(true);
+                }
+            }
+            document.removeEventListener('pointerdown', unlockAutoplayOnFirstInteraction);
+            document.removeEventListener('keydown', unlockAutoplayOnFirstInteraction);
+        }
+        document.addEventListener('pointerdown', unlockAutoplayOnFirstInteraction, { passive: true });
+        document.addEventListener('keydown', unlockAutoplayOnFirstInteraction, { passive: true });
+
+        function toggleMusic() {
+            if (!ytPlayer && typeof YT !== 'undefined' && YT.Player) {
+                initYoutubePlayer();
+            }
+            const shouldTurnOn = !isMusicPlaying;
+            if (shouldTurnOn) {
+                userExplicitlyMuted = false;
+                isMusicPlaying = true;
+                updateMusicButtonUI(true);
+                if (isYtReady && ytPlayer) {
+                    ytPlayer.unMute();
+                    ytPlayer.setVolume(45);
+                    ytPlayer.playVideo();
+                }
+                showToast("เปิดเสียงเพลงพื้นหลังแล้ว ♪", "pink");
+            } else {
+                userExplicitlyMuted = true;
+                isMusicPlaying = false;
+                updateMusicButtonUI(false);
+                if (isYtReady && ytPlayer) {
+                    ytPlayer.mute();
+                    ytPlayer.pauseVideo();
+                }
+                showToast("ปิดเสียงเพลงแล้ว", "pink");
+            }
+        }
+
+        // --- 3. ฟังก์ชันแสดงผล UI ---
+        function renderAll() {
+            renderStoreInfo();
+            renderApprovedReviews();
+            renderContacts();
+            renderAdminPanel();
+        }
+
+        function renderStoreInfo() {
+            document.getElementById('header-store-name').textContent = state.storeName;
+            document.getElementById('banner-store-title').textContent = state.storeName;
+            document.getElementById('store-bio-display').textContent = state.storeBio;
+            document.getElementById('store-logo-img').src = state.logoUrl;
+            document.getElementById('chat-avatar-1').src = state.logoUrl;
+            document.getElementById('store-banner-img').src = state.bannerUrl;
+
+            const sharedAvatar = state.channelAvatarUrl || state.logoUrl || "image_bed960.jpg";
+            const sharedTitle = state.channelTitle || `˚₊· ${state.storeName} Official ♡ ·₊˚`;
+            const sharedHandle = state.channelHandle || state.storeUsername;
+            const sharedSub = state.channelSubtitle || state.storeTagline || '';
+
+            const channelAvatar = document.getElementById('channel-card-avatar');
+            const channelTitle = document.getElementById('channel-card-title');
+            const channelHandle = document.getElementById('channel-card-handle');
+            const channelSub = document.getElementById('channel-card-sub');
+            if (channelAvatar) channelAvatar.src = sharedAvatar;
+            if (channelTitle) channelTitle.textContent = sharedTitle;
+            if (channelHandle) channelHandle.textContent = sharedHandle;
+            if (channelSub) channelSub.textContent = sharedSub;
+
+            const contactModalAvatar = document.getElementById('contact-modal-avatar');
+            const contactModalName = document.getElementById('contact-modal-store-name');
+            const contactModalUsername = document.getElementById('contact-modal-username');
+            const contactModalTagline = document.getElementById('contact-modal-tagline');
+            if (contactModalAvatar) contactModalAvatar.src = sharedAvatar;
+            if (contactModalName) contactModalName.textContent = sharedTitle;
+            if (contactModalUsername) contactModalUsername.textContent = sharedHandle;
+            if (contactModalTagline) contactModalTagline.textContent = sharedSub;
+
+            const stickerCustomImg = document.getElementById('sticker-custom-img');
+            const stickerDefaultSvg = document.getElementById('sticker-default-svg');
+            if (state.stickerUrl) {
+                stickerCustomImg.src = state.stickerUrl;
+                stickerCustomImg.classList.remove('hidden');
+                stickerDefaultSvg.classList.add('hidden');
+            } else {
+                stickerCustomImg.classList.add('hidden');
+                stickerDefaultSvg.classList.remove('hidden');
+            }
+        }
+
+        function renderApprovedReviews() {
+            const container = document.getElementById('approved-reviews-list');
+            const approved = state.reviews.filter(r => r.status === 'approved');
+            const topCountEl = document.getElementById('top-approved-count');
+            if (topCountEl) topCountEl.textContent = approved.length;
+
+            if (approved.length === 0) {
+                container.innerHTML = `<p class="text-center text-xs text-[#7D4253] py-5 bg-white/60 rounded-2xl">ยังไม่มีรีวิวที่อนุมัติในขณะนี้</p>`;
+                return;
+            }
+
+            container.innerHTML = approved.map((rev, index) => {
+                const stars = '★'.repeat(rev.rating) + '☆'.repeat(5 - rev.rating);
+                const imgHtml = rev.image
+                    ? `<div class="mt-2 rounded-xl overflow-hidden border border-[#ECC0CE] max-w-[128px]">
+                         <img src="${rev.image}" alt="ภาพรีวิว" class="w-full h-24 object-cover">
+                       </div>`
+                    : '';
+                const isRightSide = index % 2 === 1;
+
+                if (isRightSide) {
+                    return `
+                    <div class="flex justify-end items-end gap-1.5">
+                        <div class="text-[9.5px] text-[#7D4253] text-right mb-1 shrink-0 max-w-[60px] truncate">
+                            <span class="block truncate">${escapeHtml(rev.name)}</span>
+                            <span>${rev.time}</span>
+                        </div>
+                        <div class="flex flex-col items-end max-w-[74%]">
+                            <span class="text-[11px] text-[#C89B6E] tracking-tighter mr-1 mb-0.5">${stars}</span>
+                            <div class="chat-bubble-right px-3 py-2">
+                                <p class="text-xs text-[#5E2334] leading-relaxed break-words">${escapeHtml(rev.text)}</p>
+                                ${imgHtml}
+                            </div>
+                        </div>
+                        <div class="w-8 h-8 rounded-full bg-[#F9E3EA] border-2 border-[#D99B82] flex items-center justify-center text-[#8A1C38] font-thai-cute font-bold text-xs shrink-0 shadow-xs">
+                            ${escapeHtml(rev.name.charAt(0))}
+                        </div>
+                    </div>`;
+                }
+
+                return `
+                <div class="flex items-start gap-2">
+                    <div class="w-8 h-8 rounded-full bg-[#F9E3EA] border-2 border-[#D99B82] flex items-center justify-center text-[#8A1C38] font-thai-cute font-bold text-xs shrink-0 shadow-xs">
+                        ${escapeHtml(rev.name.charAt(0))}
+                    </div>
+                    <div class="flex flex-col items-start max-w-[82%]">
+                        <div class="flex items-center gap-1.5 ml-1 mb-0.5 flex-wrap">
+                            <span class="text-[11px] font-thai-cute font-bold text-[#5E2334]">${escapeHtml(rev.name)}</span>
+                            <span class="text-[11px] text-[#C89B6E] tracking-tighter">${stars}</span>
+                        </div>
+                        <div class="flex items-end gap-1.5">
+                            <div class="chat-bubble-left px-3 py-2">
+                                <p class="text-xs text-[#4F1D2C] leading-relaxed break-words">${escapeHtml(rev.text)}</p>
+                                ${imgHtml}
+                            </div>
+                            <span class="text-[9.5px] text-[#7D4253] mb-1 shrink-0">${rev.time}</span>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function getPlatformStyle(platform) {
+            switch (platform) {
+                case 'facebook': return { icon: 'fa-brands fa-facebook', iconColor: 'text-[#6B9DF2]', bg: 'bg-[#F6F9FF] hover:bg-[#EDF3FF] text-[#687FA8] border-[#DCE7FC]' };
+                case 'line': return { icon: 'fa-brands fa-line', iconColor: 'text-[#4CC764]', bg: 'bg-[#F5FCF7] hover:bg-[#EAF8EE] text-[#5B8A68] border-[#D5F0DD]' };
+                case 'instagram': return { icon: 'fa-brands fa-instagram', iconColor: 'text-[#E56B92]', bg: 'bg-[#FFF7FA] hover:bg-[#FFEBF2] text-[#9E5B70] border-[#FADCE6]' };
+                case 'tiktok': return { icon: 'fa-brands fa-tiktok', iconColor: 'text-[#7A6A72]', bg: 'bg-[#F9F7F8] hover:bg-[#F2EEF0] text-[#6E5E66] border-[#E6DFE3]' };
+                default: return { icon: 'fa-solid fa-link', iconColor: 'text-[#E56B92]', bg: 'bg-[#FFF8FA] hover:bg-[#FFEFF4] text-[#9E5B70] border-[#FFE0E9]' };
+            }
+        }
+
+        function renderContacts() {
+            const modalList = document.getElementById('contact-modal-list');
+            if (!modalList) return;
+
+            if (state.contacts.length === 0) {
+                modalList.innerHTML = `<p class="text-center text-xs text-[#B87A8C] py-4 bg-[#FFF9FA] rounded-2xl border border-[#FFE4EC]">ยังไม่มีช่องทางการติดต่อในขณะนี้</p>`;
+                return;
+            }
+
+            modalList.innerHTML = state.contacts.map(c => {
+                const style = getPlatformStyle(c.platform);
+                const safeUrl = sanitizeContactUrl(c.url);
+                return `
+                <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer"
+                   class="flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-2xl border ${style.bg} font-thai-cute text-xs font-medium shadow-xs hover:-translate-y-0.5 transition-all">
+                    <span class="flex items-center gap-2 min-w-0">
+                        <i class="${style.icon} ${style.iconColor} text-sm shrink-0"></i>
+                        <span class="truncate">${escapeHtml(c.label)}</span>
+                    </span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-75 shrink-0"></i>
+                </a>`;
+            }).join('');
+        }
+
+        function sanitizeContactUrl(rawUrl) {
+            const trimmed = (rawUrl || '').trim();
+            if (!trimmed || trimmed === '#') return '#';
+            if (/^https?:\/\//i.test(trimmed)) return trimmed;
+            return `https://${trimmed}`;
+        }
+
+        function openContactModal() {
+            renderContacts();
+            const modal = document.getElementById('contact-modal');
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closeContactModal() {
+            const modal = document.getElementById('contact-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        // --- 4. ระบบเขียนรีวิวหน้าบ้าน ---
+        function openReviewModal() {
+            document.getElementById('review-modal').classList.remove('hidden');
+            const badge = document.getElementById('proof-required-badge');
+            badge.textContent = state.requireProofImage ? "* (บังคับแนบรูปหลักฐาน)" : "(ไม่บังคับแนบรูป)";
+            badge.className = state.requireProofImage ? "text-[#A82443] font-bold" : "text-[#7D4253]";
+        }
+
+        function closeReviewModal() {
+            document.getElementById('review-modal').classList.add('hidden');
+        }
+
+        function setRating(val) {
+            document.getElementById('rev-rating').value = val;
+            document.querySelectorAll('.star-btn').forEach(btn => {
+                const bVal = parseInt(btn.getAttribute('data-val'));
+                btn.style.color = bVal <= val ? '#A82443' : '#ECC0CE';
+            });
+        }
+
+        function previewReviewImage(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                uploadedReviewImageBase64 = e.target.result;
+                const preview = document.getElementById('rev-img-preview');
+                preview.src = uploadedReviewImageBase64;
+                preview.classList.remove('hidden');
+                document.getElementById('upload-placeholder').classList.add('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function submitReview(event) {
+            event.preventDefault();
+            const name = document.getElementById('rev-name').value.trim();
+            const rating = parseInt(document.getElementById('rev-rating').value);
+            const text = document.getElementById('rev-text').value.trim();
+
+            if (state.requireProofImage && !uploadedReviewImageBase64) {
+                showToast("แอดมินตั้งค่าบังคับแนบรูปหลักฐาน กรุณาเลือกรูปภาพก่อนนะคะ", "error");
+                return;
+            }
+
+            const now = new Date();
+            const timeStr = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
+
+            state.reviews.unshift({
+                id: Date.now(),
+                name: name,
+                rating: rating,
+                text: text,
+                image: uploadedReviewImageBase64,
+                time: timeStr,
+                status: 'pending'
+            });
+
+            document.getElementById('review-form').reset();
+            uploadedReviewImageBase64 = null;
+            document.getElementById('rev-img-preview').classList.add('hidden');
+            document.getElementById('upload-placeholder').classList.remove('hidden');
+            setRating(5);
+            closeReviewModal();
+            renderAll();
+            showToast("ส่งรีวิวเรียบร้อย! รอแอดมินกดอนุมัติในหลังบ้านนะคะ 🎀", "pink");
+        }
+
+        // --- 5. ระบบหลังบ้าน ---
+        function toggleAdminMode() {
+            state.isAdminMode = !state.isAdminMode;
+            const storefront = document.getElementById('storefront-view');
+            const bottomBar = document.getElementById('bottom-chat-bar');
+            const adminView = document.getElementById('admin-view');
+
+            if (state.isAdminMode) {
+                storefront.classList.add('hidden');
+                bottomBar.classList.add('hidden');
+                adminView.classList.remove('hidden');
+                renderAdminPanel();
+            } else {
+                adminView.classList.add('hidden');
+                storefront.classList.remove('hidden');
+                bottomBar.classList.remove('hidden');
+                renderAll();
+            }
+            document.getElementById('phone-scroll-area')?.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderAdminPanel() {
+            const list = document.getElementById('admin-reviews-list');
+            const pendingCount = state.reviews.filter(r => r.status === 'pending').length;
+            document.getElementById('pending-badge').textContent = `รออนุมัติ ${pendingCount}`;
+
+            list.innerHTML = state.reviews.map(rev => {
+                const isPending = rev.status === 'pending';
+                return `
+                <div class="p-2.5 rounded-2xl border ${isPending ? 'bg-[#FFF7F9] border-[#D99B82]' : 'bg-gray-50 border-gray-200'} space-y-1.5">
+                    <div class="flex items-center justify-between gap-1">
+                        <span class="font-thai-cute font-bold text-xs text-[#5E2334] truncate">${escapeHtml(rev.name)} (${rev.rating}★)</span>
+                        <span class="text-[9.5px] px-2 py-0.5 rounded-full font-bold shrink-0 ${isPending ? 'bg-amber-100 text-amber-800' : 'bg-green-100 text-green-700'}">
+                            ${isPending ? 'รออนุมัติ' : 'แสดงผลแล้ว'}
+                        </span>
+                    </div>
+                    <p class="text-[11px] text-[#4F1D2C]">${escapeHtml(rev.text)}</p>
+                    ${rev.image ? `<img src="${rev.image}" class="w-16 h-14 object-cover rounded-lg border border-[#ECC0CE]">` : '<span class="text-[10px] text-gray-400">ไม่มีรูปแนบ</span>'}
+                    <div class="flex gap-1.5 pt-1">
+                        ${isPending ? `
+                            <button type="button" onclick="approveReview(${rev.id})" class="flex-1 py-1.5 rounded-lg bg-green-600 hover:bg-green-700 text-white text-[11px] font-thai-cute font-bold">
+                                ✓ อนุมัติ
+                            </button>
+                        ` : ''}
+                        <button type="button" onclick="deleteReview(${rev.id})" class="px-2.5 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 text-[11px] font-thai-cute">
+                            ลบ
+                        </button>
+                    </div>
+                </div>`;
+            }).join('');
+
+            const contactList = document.getElementById('admin-contacts-list');
+            contactList.innerHTML = state.contacts.map(c => `
+                <div class="flex items-center justify-between bg-[#FFF9FA] px-2.5 py-1.5 rounded-xl border border-[#ECC0CE] text-[11px]">
+                    <div class="truncate pr-2">
+                        <span class="font-bold text-[#A82443] uppercase">[${c.platform}]</span>
+                        <span class="text-[#4F1D2C]">${escapeHtml(c.label)}</span>
+                    </div>
+                    <button type="button" onclick="removeContact(${c.id})" class="text-rose-500 hover:text-rose-700 px-1.5">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function approveReview(id) {
+            const target = state.reviews.find(r => r.id === id);
+            if (target) {
+                target.status = 'approved';
+                renderAll();
+                showToast("อนุมัติรีวิวขึ้นหน้าร้านเรียบร้อยแล้ว!", "pink");
+            }
+        }
+
+        function deleteReview(id) {
+            state.reviews = state.reviews.filter(r => r.id !== id);
+            renderAll();
+            showToast("ลบรายการรีวิวแล้ว", "pink");
+        }
+
+        function toggleProofRequirement() {
+            state.requireProofImage = document.getElementById('admin-require-proof').checked;
+            showToast(state.requireProofImage ? "เปิดโหมดบังคับแนบรูปหลักฐานแล้ว" : "ปิดโหมดบังคับแนบรูปแล้ว", "pink");
+        }
+
+        function syncStoreInputs() {
+            const fields = [
+                { id: 'admin-store-name', value: state.storeName },
+                { id: 'admin-store-bio', value: state.storeBio },
+                { id: 'admin-channel-title', value: state.channelTitle },
+                { id: 'admin-channel-handle', value: state.channelHandle },
+                { id: 'admin-channel-sub', value: state.channelSubtitle }
+            ];
+            fields.forEach(({ id, value }) => {
+                const el = document.getElementById(id);
+                if (el) el.value = value;
+            });
+        }
+
+        function openStoreEditModal() {
+            syncStoreInputs();
+            document.getElementById('edit-store-modal').classList.remove('hidden');
+        }
+
+        function closeStoreEditModal() {
+            document.getElementById('edit-store-modal').classList.add('hidden');
+        }
+
+        function saveStoreSettings() {
+            const nameInput = document.getElementById('admin-store-name');
+            const bioInput = document.getElementById('admin-store-bio');
+            const channelTitleInput = document.getElementById('admin-channel-title');
+            const channelHandleInput = document.getElementById('admin-channel-handle');
+            const channelSubInput = document.getElementById('admin-channel-sub');
+
+            state.storeName = nameInput.value.trim() || "Nemesis";
+            state.storeBio = bioInput.value.trim();
+            state.channelTitle = channelTitleInput ? (channelTitleInput.value.trim() || `˚₊· ${state.storeName} Official ♡ ·₊˚`) : state.channelTitle;
+            state.channelHandle = channelHandleInput ? channelHandleInput.value.trim() : state.channelHandle;
+            state.channelSubtitle = channelSubInput ? channelSubInput.value.trim() : state.channelSubtitle;
+
+            syncStoreInputs();
+            renderStoreInfo();
+            closeStoreEditModal();
+            showToast("บันทึกข้อมูลร้านค้าเรียบร้อยแล้วค่ะ!", "pink");
+        }
+
+        function resetChannelAvatarToLogo() {
+            state.channelAvatarUrl = null;
+            renderStoreInfo();
+            showToast("เปลี่ยนรูปปุ่มแชนเนลกลับไปใช้รูปโลโก้ร้านแล้วค่า", "pink");
+        }
+
+        function updateStoreImage(event, type) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                if (type === 'logo') state.logoUrl = e.target.result;
+                if (type === 'banner') state.bannerUrl = e.target.result;
+                if (type === 'sticker') state.stickerUrl = e.target.result;
+                if (type === 'channelAvatar') state.channelAvatarUrl = e.target.result;
+                renderStoreInfo();
+                const labelMap = {
+                    logo: 'โลโก้',
+                    banner: 'แบนเนอร์',
+                    sticker: 'รูปสติกเกอร์',
+                    channelAvatar: 'รูปปุ่มแชนเนล'
+                };
+                showToast(`อัปเดต${labelMap[type] || 'รูปภาพ'}เรียบร้อยแล้ว!`, "pink");
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function addContactChannel() {
+            const platform = document.getElementById('new-contact-platform').value;
+            const label = document.getElementById('new-contact-label').value.trim();
+            const url = document.getElementById('new-contact-url').value.trim() || '#';
+            if (!label) {
+                showToast("กรุณากรอกชื่อปุ่มติดต่อก่อนนะคะ", "error");
+                return;
+            }
+            state.contacts.push({
+                id: Date.now(),
+                platform,
+                label,
+                url
+            });
+            document.getElementById('new-contact-label').value = '';
+            document.getElementById('new-contact-url').value = '';
+            renderAll();
+            showToast("เพิ่มช่องทางการติดต่อเรียบร้อย!", "pink");
+        }
+
+        function removeContact(id) {
+            state.contacts = state.contacts.filter(c => c.id !== id);
+            renderAll();
+            showToast("ลบช่องทางการติดต่อแล้ว", "pink");
+        }
+
+        // --- 6. Utilities ---
+        function updatePhoneClock() {
+            const el = document.getElementById('phone-clock');
+            if (!el) return;
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            el.textContent = `${hh}:${mm}`;
+        }
+
+        function showToast(message, type = "pink") {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgClass = type === 'error' ? 'bg-rose-700 text-white' : 'bg-[#8A1C38] text-white border border-[#D99B82]';
+            toast.className = `${bgClass} px-3.5 py-2 rounded-2xl shadow-lg font-thai-cute text-[11px] flex items-center gap-1.5 pointer-events-auto transition-all`;
+            toast.innerHTML = `<span>${type === 'error' ? '⚠️' : '🥀'}</span><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 2500);
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str).replace(/[&<>"']/g, function(m) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[m];
+            });
+        }
+
+        window.onload = function() {
+            updatePhoneClock();
+            setInterval(updatePhoneClock, 15000);
+            renderAll();
+            initYoutubePlayer();
+            updateMusicButtonUI(isMusicPlaying);
+        };
+    </script>
+</body>
+</html>
