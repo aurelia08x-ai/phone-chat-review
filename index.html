@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Nemesis - Official Review & Community (Phone Frame)</title>
+    <title>Nemesis - Official Review & Community</title>
     <!-- โหลด Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- โหลด YouTube IFrame Player API สำหรับเล่นเพลงพื้นหลัง -->
     <script src="https://www.youtube.com/iframe_api"></script>
     <!-- โหลด Font Awesome สำหรับไอคอน -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- โหลดฟอนต์ภาษาไทยลายมือน่ารัก (Mali) และฟอนต์อ่านง่าย (Prompt) และฟอนต์อังกฤษสไตล์ตัวเขียน (Pacifico) -->
+    <!-- โหลดฟอนต์ภาษาไทยลายมือน่ารัก (Mali) ฟอนต์อ่านง่าย (Prompt) และฟอนต์อังกฤษตัวเขียน (Pacifico) -->
     <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&family=Pacifico&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
 
     <script>
@@ -38,9 +38,12 @@
 
     <style>
         /* ป้องกันการเลื่อนซ้ายขวาเกินขอบจอ */
-        html, body {
+        html,
+        body {
             overflow-x: hidden;
             max-width: 100%;
+            margin: 0;
+            padding: 0;
             -webkit-tap-highlight-color: transparent;
         }
 
@@ -56,68 +59,90 @@
             color: #4F1D2C;
         }
 
-        /* โครงเครื่องสมาร์ตโฟนโทน Crimson & Champagne Gold */
+        /* โครงเครื่องสมาร์ตโฟนโทน Crimson & Champagne Gold (เต็มจอบนมือถือ) */
         .phone-chassis {
             position: relative;
-            width: 390px;
-            max-width: calc(100vw - 16px);
-            height: 780px;
-            max-height: calc(100dvh - 16px);
+            width: 100%;
+            max-width: 430px;
+            height: 100dvh;
+            min-height: 100dvh;
             flex-shrink: 0;
             background: linear-gradient(145deg, #F6D8E1 0%, #FFFDFB 50%, #F2D3C6 100%);
-            border-radius: 48px;
-            padding: 10px;
-            box-shadow:
-                0 24px 55px 10px rgba(138, 28, 56, 0.24),
-                0 0 0 3px #FFFDFB,
-                0 0 0 6px #D99B82,
-                inset 0 2px 6px rgba(255, 255, 255, 0.92);
+            border-radius: 0;
+            padding: 6px;
+            box-sizing: border-box;
+            box-shadow: none;
         }
 
         @media (min-width: 640px) {
             .phone-chassis {
+                width: 390px;
+                max-width: 390px;
+                height: 780px;
+                min-height: 780px;
+                max-height: 92dvh;
                 border-radius: 52px;
                 padding: 12px;
-                max-height: 820px;
+                box-shadow:
+                    0 24px 55px 10px rgba(138, 28, 56, 0.24),
+                    0 0 0 3px #FFFDFB,
+                    0 0 0 6px #D99B82,
+                    inset 0 2px 6px rgba(255, 255, 255, 0.92);
             }
         }
 
-        /* ปุ่มฮาร์ดแวร์ด้านข้างเครื่อง */
-        .phone-btn-left-1 {
-            position: absolute;
-            left: -8px;
-            top: 132px;
-            width: 5px;
-            height: 26px;
-            background: #B83556;
-            border-radius: 4px 0 0 4px;
-        }
-        .phone-btn-left-2 {
-            position: absolute;
-            left: -8px;
-            top: 174px;
-            width: 5px;
-            height: 48px;
-            background: #B83556;
-            border-radius: 4px 0 0 4px;
-        }
-        .phone-btn-left-3 {
-            position: absolute;
-            left: -8px;
-            top: 234px;
-            width: 5px;
-            height: 48px;
-            background: #B83556;
-            border-radius: 4px 0 0 4px;
-        }
+        /* ปุ่มฮาร์ดแวร์ด้านข้างเครื่อง (แสดงบนจอใหญ่ขึ้นเพื่อไม่ให้ล้นขอบจอมือถือ) */
+        .phone-btn-left-1,
+        .phone-btn-left-2,
+        .phone-btn-left-3,
         .phone-btn-right {
-            position: absolute;
-            right: -8px;
-            top: 190px;
-            width: 5px;
-            height: 70px;
-            background: #C89B6E;
-            border-radius: 0 4px 4px 0;
+            display: none;
+        }
+
+        @media (min-width: 640px) {
+            .phone-btn-left-1 {
+                display: block;
+                position: absolute;
+                left: -8px;
+                top: 132px;
+                width: 5px;
+                height: 26px;
+                background: #B83556;
+                border-radius: 4px 0 0 4px;
+            }
+
+            .phone-btn-left-2 {
+                display: block;
+                position: absolute;
+                left: -8px;
+                top: 174px;
+                width: 5px;
+                height: 48px;
+                background: #B83556;
+                border-radius: 4px 0 0 4px;
+            }
+
+            .phone-btn-left-3 {
+                display: block;
+                position: absolute;
+                left: -8px;
+                top: 234px;
+                width: 5px;
+                height: 48px;
+                background: #B83556;
+                border-radius: 4px 0 0 4px;
+            }
+
+            .phone-btn-right {
+                display: block;
+                position: absolute;
+                right: -8px;
+                top: 190px;
+                width: 5px;
+                height: 70px;
+                background: #C89B6E;
+                border-radius: 0 4px 4px 0;
+            }
         }
 
         /* หน้าจอด้านในโทรศัพท์ */
@@ -134,6 +159,7 @@
         .scalloped-bottom {
             position: relative;
         }
+
         .scalloped-bottom::after {
             content: "";
             position: absolute;
@@ -156,6 +182,7 @@
             border-top-left-radius: 4px;
             box-shadow: 0 4px 12px rgba(138, 28, 56, 0.11);
         }
+
         .chat-bubble-left::before {
             content: '';
             position: absolute;
@@ -165,6 +192,7 @@
             border-style: solid;
             border-color: transparent #ECC0CE transparent transparent;
         }
+
         .chat-bubble-left::after {
             content: '';
             position: absolute;
@@ -184,6 +212,7 @@
             border-top-right-radius: 4px;
             box-shadow: 0 4px 12px rgba(138, 28, 56, 0.14);
         }
+
         .chat-bubble-right::before {
             content: '';
             position: absolute;
@@ -193,6 +222,7 @@
             border-style: solid;
             border-color: transparent transparent transparent #E3A8BA;
         }
+
         .chat-bubble-right::after {
             content: '';
             position: absolute;
@@ -207,9 +237,11 @@
         .phone-scroll::-webkit-scrollbar {
             width: 5px;
         }
+
         .phone-scroll::-webkit-scrollbar-track {
             background: #FBECEF;
         }
+
         .phone-scroll::-webkit-scrollbar-thumb {
             background: #D88A9F;
             border-radius: 10px;
@@ -217,18 +249,28 @@
 
         /* Animation สติกเกอร์เด้งดึ๋ง */
         @keyframes gentleBounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-6px); }
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-6px);
+            }
         }
+
         .sticker-float {
             animation: gentleBounce 3s ease-in-out infinite;
         }
 
         /* Animation แผ่นเสียงหมุน */
         @keyframes spinNote {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
         }
+
         .music-note-spin {
             animation: spinNote 4s linear infinite;
             display: inline-block;
@@ -248,10 +290,12 @@
             box-shadow: 0 3px 8px rgba(138, 28, 56, 0.16), 0 0 0 1.5px rgba(255, 255, 255, 0.82);
             transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
         }
+
         .kawaii-vinyl-btn:hover {
             border-color: #A82443;
             box-shadow: 0 4px 12px rgba(138, 28, 56, 0.24), 0 0 0 1.5px rgba(255, 255, 255, 0.92);
         }
+
         .vinyl-disc {
             position: relative;
             width: 20px;
@@ -265,6 +309,7 @@
             justify-content: center;
             flex-shrink: 0;
         }
+
         .vinyl-disc::before {
             content: '';
             position: absolute;
@@ -273,10 +318,12 @@
             border: 1px dashed rgba(255, 248, 240, 0.85);
             pointer-events: none;
         }
+
         .vinyl-disc-paused {
             background: linear-gradient(135deg, #EFE2E6 0%, #DFCCD2 100%);
             box-shadow: inset 0 0 0 1px rgba(122, 60, 78, 0.2);
         }
+
         .vinyl-center-core {
             width: 10px;
             height: 10px;
@@ -289,24 +336,40 @@
         }
 
         @keyframes eqWave {
-            0%, 100% { height: 3px; }
-            50% { height: 9px; }
+            0%, 100% {
+                height: 3px;
+            }
+            50% {
+                height: 9px;
+            }
         }
+
         .eq-bars {
             display: inline-flex;
             align-items: flex-end;
             gap: 1.5px;
             height: 9px;
         }
+
         .eq-bar {
             width: 2px;
             height: 3px;
             border-radius: 999px;
             background: #A82443;
         }
-        .eq-bars-active .eq-bar:nth-child(1) { animation: eqWave 0.75s ease-in-out infinite 0.0s; }
-        .eq-bars-active .eq-bar:nth-child(2) { animation: eqWave 0.75s ease-in-out infinite 0.2s; }
-        .eq-bars-active .eq-bar:nth-child(3) { animation: eqWave 0.75s ease-in-out infinite 0.4s; }
+
+        .eq-bars-active .eq-bar:nth-child(1) {
+            animation: eqWave 0.75s ease-in-out infinite 0.0s;
+        }
+
+        .eq-bars-active .eq-bar:nth-child(2) {
+            animation: eqWave 0.75s ease-in-out infinite 0.2s;
+        }
+
+        .eq-bars-active .eq-bar:nth-child(3) {
+            animation: eqWave 0.75s ease-in-out infinite 0.4s;
+        }
+
         .eq-bars-paused .eq-bar {
             height: 3px;
             background: #9E6E7C;
@@ -321,6 +384,7 @@
             padding: 4px;
             box-shadow: 0 8px 20px rgba(138, 28, 56, 0.16);
         }
+
         .coquette-banner-inner {
             position: relative;
             width: 100%;
@@ -329,6 +393,7 @@
             overflow: hidden;
             background: #3D1220;
         }
+
         .coquette-banner-bow {
             position: absolute;
             top: -11px;
@@ -353,6 +418,7 @@
             align-items: center;
             justify-content: center;
         }
+
         .coquette-logo-ring {
             position: relative;
             padding: 4px;
@@ -361,6 +427,7 @@
             border: 2px solid #C89B6E;
             box-shadow: 0 8px 22px rgba(138, 28, 56, 0.24), 0 0 0 3px rgba(255, 255, 255, 0.85);
         }
+
         .coquette-logo-ring::after {
             content: '';
             position: absolute;
@@ -382,6 +449,7 @@
             padding: 6px 20px;
             box-shadow: 0 6px 16px rgba(138, 28, 56, 0.16), 0 0 0 3px rgba(255, 255, 255, 0.82);
         }
+
         .coquette-name-plate::after {
             content: '';
             position: absolute;
@@ -398,6 +466,7 @@
             border: 2px solid #D99B82;
             box-shadow: 0 8px 20px rgba(138, 28, 56, 0.18), 0 0 0 3px rgba(255, 255, 255, 0.85);
         }
+
         .kawaii-sticker-frame::after {
             content: '';
             position: absolute;
@@ -406,6 +475,7 @@
             border: 1px dashed #E3A8BA;
             pointer-events: none;
         }
+
         .kawaii-thank-pill {
             position: relative;
             display: inline-flex;
@@ -415,6 +485,7 @@
             border: 2px solid #D99B82;
             box-shadow: 0 5px 14px rgba(138, 28, 56, 0.15), 0 0 0 2px rgba(255, 255, 255, 0.8);
         }
+
         .kawaii-thank-pill::after {
             content: '';
             position: absolute;
@@ -432,6 +503,7 @@
             box-shadow: 0 4px 12px rgba(138, 28, 56, 0.16), 0 0 0 2px rgba(255, 255, 255, 0.8);
             transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
         }
+
         .kawaii-btn-circle::after {
             content: '';
             position: absolute;
@@ -440,6 +512,7 @@
             border: 1px dashed #E8B8C6;
             pointer-events: none;
         }
+
         .kawaii-btn-circle:hover {
             box-shadow: 0 6px 16px rgba(138, 28, 56, 0.24), 0 0 0 2px rgba(255, 255, 255, 0.92);
         }
@@ -451,6 +524,7 @@
             box-shadow: 0 4px 12px rgba(138, 28, 56, 0.16), 0 0 0 2px rgba(255, 255, 255, 0.8);
             transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
         }
+
         .kawaii-btn-square::after {
             content: '';
             position: absolute;
@@ -467,13 +541,14 @@
             box-shadow: 0 4px 14px rgba(122, 24, 48, 0.34), 0 0 0 1.5px #D99B82;
             transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
         }
+
         .kawaii-btn-primary:hover {
             filter: brightness(1.06);
             box-shadow: 0 6px 18px rgba(122, 24, 48, 0.42), 0 0 0 1.5px #C89B6E;
         }
     </style>
 </head>
-<body class="min-h-screen flex items-center justify-center p-2 sm:p-4">
+<body class="min-h-dvh w-full flex items-center justify-center sm:p-4">
     <!-- ตัวเล่นเพลง YouTube แบบซ่อนสำหรับเปิดคลอพื้นหลัง -->
     <div id="youtube-bg-player-wrapper" class="fixed -left-[9999px] -top-[9999px] w-px h-px overflow-hidden pointer-events-none opacity-0" aria-hidden="true">
         <div id="youtube-bg-player"></div>
@@ -487,13 +562,13 @@
         <div class="phone-btn-right" aria-hidden="true"></div>
 
         <!-- หน้าจอด้านในเครื่อง -->
-        <div class="phone-screen w-full flex-1 rounded-[38px] sm:rounded-[40px] border-2 border-[#D99B82] overflow-hidden flex flex-col relative shadow-inner">
+        <div class="phone-screen w-full flex-1 rounded-[32px] sm:rounded-[40px] border-2 border-[#D99B82] overflow-hidden flex flex-col relative shadow-inner">
             <!-- แจ้งเตือนแบบ Toast (ภายในหน้าจอโทรศัพท์) -->
             <div id="toast-container" class="absolute top-24 left-3 right-3 z-50 flex flex-col items-center gap-1.5 pointer-events-none"></div>
 
             <!-- แถบสถานะและ Dynamic Island ของโทรศัพท์ -->
             <div class="grid grid-cols-[1fr_auto_1fr] items-center px-4 pt-2 pb-1 bg-[#FFF8FA]/95 text-[10px] font-semibold text-[#5E2334] select-none shrink-0 z-30 border-b border-[#ECC0CE]/70">
-                <span id="phone-clock" class="justify-self-start font-mono">04:37</span>
+                <span id="phone-clock" class="justify-self-start font-mono">04:56</span>
                 <div class="w-24 h-5 bg-[#4F1D2C] rounded-full flex items-center justify-between px-2.5 shadow-inner justify-self-center">
                     <span class="w-1.5 h-1.5 rounded-full bg-[#E08A9E] animate-pulse"></span>
                     <span class="text-[8px] text-[#FFF8FA] font-thai-cute tracking-wider">Nemesis</span>
@@ -944,7 +1019,7 @@
                                 </div>
                                 <div class="space-y-1.5">
                                     <label class="block text-[11px] font-thai-cute font-semibold text-[#5E2334]">เปลี่ยนรูป (ปุ่มแชนเนล & กล่อง Contact)</label>
-                                    <input type="file" accept="image/*" onchange="updateStoreImage(event, 'channelAvatar')" class="w-full text-[11px] text-[#7D4253] file:mr-2 file:py-1 file:px-2.5 file:rounded-full file:border-0 file:text-[10px] file:bg-[#F9E3EA] file:text-[#8A1C38]">
+                                    <input type="file" accept="image/*" onchange="updateStoreImage(event, 'channelAvatar')" class="w-full text-[11px] text-[#7D4253] file:mr-2 file:py-1.5 file:px-2.5 file:rounded-full file:border-0 file:text-[10px] file:bg-[#F9E3EA] file:text-[#8A1C38]">
                                     <button type="button" onclick="resetChannelAvatarToLogo()" class="px-2.5 py-1 rounded-full bg-white border border-[#ECC0CE] text-[10px] font-thai-cute text-[#7D4253] hover:bg-[#FBE8EE]">
                                         ใช้รูปโลโก้ร้าน
                                     </button>
@@ -1437,7 +1512,7 @@
                 bottomBar.classList.remove('hidden');
                 renderAll();
             }
-            document.getElementById('phone-scroll-area')?.scrollTo({ top: 0, behavior: 'smooth' });
+            document.getElementById('storefront-view')?.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function renderAdminPanel() {
